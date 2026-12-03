@@ -24,7 +24,7 @@
   $("todayReading").innerHTML=`<div><p class="eyebrow">DAY ${day} / 365</p><h3>${completed?"You've completed this day.":"Today's reading"}</h3><p class="muted">${item.readings.length} chapter${item.readings.length===1?"":"s"} to read</p></div><button class="btn ${completed?"light":""}" id="toggleComplete">${completed?"Mark as unread":"Mark day complete"}</button>`;
   $("dayReadings").innerHTML=links;
   $("toggleComplete").addEventListener("click",()=>{let list=done();list=completed?list.filter(x=>x!==day):[...list,day].sort((a,b)=>a-b);localStorage.setItem(KEY,JSON.stringify(list));render()});
-  $("todayReading").scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("todayReading").scrollIntoView({behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth",block:"nearest"});
  }
  init();
 })();

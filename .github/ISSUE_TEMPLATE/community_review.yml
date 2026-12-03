@@ -1,0 +1,43 @@
+name: Community review
+description: Share your experience testing the Mood Deck preview.
+title: "[Review]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for testing Mood Deck. Please do not post private journal entries, mood histories, personal health details, identifying information or screenshots that expose private content."
+  - type: dropdown
+    id: experience
+    attributes:
+      label: How was your overall experience?
+      options:
+        - Excellent
+        - Good
+        - Mixed
+        - Difficult
+    validations:
+      required: true
+  - type: textarea
+    id: liked
+    attributes:
+      label: What worked well?
+    validations:
+      required: false
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What felt confusing or unfinished?
+    validations:
+      required: false
+  - type: textarea
+    id: improve
+    attributes:
+      label: What should we improve first?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser (optional)
+      placeholder: e.g. iPhone 15, Safari
+    validations:
+      required: false

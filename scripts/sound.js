@@ -38,7 +38,7 @@
  $('playerToggle')?.addEventListener('click',()=>{if(!current)return;if(audio.paused)audio.play().catch(()=>{});else audio.pause();updatePlayer();});
  $('playerClose')?.addEventListener('click',stop);
  $('soundVolume')?.addEventListener('input',e=>audio.volume=Number(e.target.value)/100);
- audio.volume=.7;audio.addEventListener('play',updatePlayer);audio.addEventListener('pause',updatePlayer);
+ audio.volume=.7;audio.addEventListener('play',updatePlayer);audio.addEventListener('pause',updatePlayer);audio.addEventListener('ended',updatePlayer);
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));const filter=btn.dataset.filter;document.querySelectorAll('.sound-card').forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.moods.split(' ').includes(filter);});}));
  $('speakVerse')?.addEventListener('click',()=>{if(!('speechSynthesis'in window)){setStatus('Speech narration is not supported by this browser.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('The LORD is my shepherd; I shall not want. Psalm twenty-three, verse one.');u.rate=.84;u.onstart=()=>setStatus('Playing Psalm 23:1.');u.onend=()=>setStatus('A moment to carry with you.');speechSynthesis.speak(u);});
  $('stopVoice')?.addEventListener('click',()=>{window.speechSynthesis?.cancel();setStatus('Scripture narration stopped.');});

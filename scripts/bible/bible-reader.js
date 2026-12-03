@@ -86,7 +86,7 @@
   const book=books.find(b=>b.name.toLowerCase()===match[1].toLowerCase());
   if(!book){$("readerStatus").textContent="I couldn't match that book name. Try its full name, such as 1 Corinthians.";return}
   loadChapter(book.id,+match[2]).then(()=>{
-   if(match[3]){const verse=document.querySelector(`[data-verse="${+match[3]}"]`);verse?.scrollIntoView({behavior:"smooth",block:"center"});verse?.classList.add("verse-focus")}
+   if(match[3]){const verse=document.querySelector(`[data-verse="${+match[3]}"]`);verse?.scrollIntoView({behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth",block:"center"});verse?.classList.add("verse-focus")}
   });
  }
  function toggleBookmark(book,chapter,verse){
@@ -98,7 +98,7 @@
  function renderBookmarks(){
   const list=bookmarks();
   $("savedPassages").innerHTML=list.length?list.map(x=>`<button class="saved-link" data-open="${esc(x.book)}|${x.chapter}|${x.verse}">${esc(x.id)} ↗</button>`).join(""):"Your bookmarked verses will appear here.";
-  $("savedPassages").querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{const [name,c,v]=b.dataset.open.split("|");const book=books.find(x=>x.name===name);if(book)loadChapter(book.id,+c).then(()=>document.querySelector(`[data-verse="${v}"]`)?.scrollIntoView({behavior:"smooth",block:"center"}))}));
+  $("savedPassages").querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{const [name,c,v]=b.dataset.open.split("|");const book=books.find(x=>x.name===name);if(book)loadChapter(book.id,+c).then(()=>document.querySelector(`[data-verse="${v}"]`)?.scrollIntoView({behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth",block:"center"}))}));
  }
  function readChapter(){
   if(!currentVerses.length){$("readerStatus").textContent="Open a chapter before listening.";return}

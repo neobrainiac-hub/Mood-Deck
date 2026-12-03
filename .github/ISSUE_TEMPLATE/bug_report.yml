@@ -1,0 +1,40 @@
+name: Bug report
+description: Report something that is broken or behaving unexpectedly.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping improve Mood Deck. Please do not include private journal entries, mood notes, screenshots containing personal information, or other sensitive data."
+  - type: input
+    id: area
+    attributes:
+      label: Which part of Mood Deck?
+      placeholder: e.g. Ripple Room, The Word, dashboard
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. Android 16, Chrome 132
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the steps without sharing personal content.
+    validations:
+      required: false

@@ -1,27 +1,16 @@
-MOOD DECK — COMMUNITY & PERSONAL SPACE UPDATE
+MOOD DECK — COMMUNITY AND PERSONAL SPACE STATUS
 
-WHAT CHANGED
-- Personal Space remains a separate main-app destination, opened from the profile control in the main header/sidebar.
-- Expanded Personal Space profile editor: display name, username, bio, interests, optional location, optional email, profile visibility, and profile photo.
-- Profile photos are resized before local storage to reduce storage use.
-- Community no longer contains a username/profile editing form.
-- Community now has For You, Discover People, Friend Requests, and My Friends sections.
-- Restored comment previews beneath feed posts, with a latest-two preview and an option to expand the full thread.
-- Restored comment controls: view comments and add a comment to a post. Comments are saved locally with each post.
-- Added friend-request workflow (send, accept, decline, remove) for local demo profiles.
-- Added searchable sample member cards with short bios and interest tags.
-- Added clear local-preview notices. Sample profiles are not real people and interactions are not shared across devices.
-- Community links back to Personal Space for profile changes.
+PERSONAL SPACE
+- Profile details and preferences are stored locally on this device.
+- Profile visibility is explicitly private while authentication and public account discovery are not connected.
+- Reading comfort, theme and accessibility preferences are stored locally and shared across the app pages.
 
-IMPORTANT LIMITATIONS
-This is still a frontend-only local prototype. The sample members are illustrative data. Friend requests, posts and friends are saved in the current browser only. Real registration, searchable member directory, cross-device friendships, messaging and live moderation require the planned Supabase backend.
+COMMUNITY
+- The Community area now uses a private-notes model until a secure community backend exists.
+- Private notes can be created, edited and deleted in this browser.
+- Invented sample accounts and simulated public engagement have been removed from the current interface.
+- Member discovery, real friend requests, cross-device posts, messaging and moderation are not available until secure accounts and backend services are connected.
+- Any old locally saved friend/request records remain on this device; they are not evidence of live member accounts.
 
-TESTING
-- Check the main app opens and existing pages still load.
-- Open Personal Space from the top profile control.
-- Edit profile fields, select a profile photo, save, then refresh.
-- Open Community from Explore.
-- Switch between For You, Discover People, Friend Requests and My Friends.
-- Search demo people, send a friend request, and confirm the request appears.
-- Like, comment on, or delete a post; create a post after setting a username.
-- Confirm comment previews and comment controls appear beneath feed posts, and that Personal Space remains separate from Community.
+PRIVACY
+The local prototype is not secure authentication and does not sync across devices. Avoid storing sensitive information in any public-facing feature until authentication, authorization and moderation are implemented.

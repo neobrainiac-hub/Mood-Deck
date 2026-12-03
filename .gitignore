@@ -1,0 +1,22 @@
+# Operating system / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment and diagnostics
+.env
+.env.*
+!.env.example
+*.log
+
+# Dependencies / build output (none are required by this static project)
+node_modules/
+dist/
+build/
+coverage/
+
+# Temporary archives and backups
+*.zip
+*.bak
+*.tmp

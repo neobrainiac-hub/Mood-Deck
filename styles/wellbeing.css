@@ -1,0 +1,62 @@
+/* Mood Deck unified preferences and wellbeing surfaces */
+.daily-words{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin:30px 0;padding:30px 34px;background:linear-gradient(120deg,#eef1e8,#f7f5ef);border:1px solid #e5e8dd;border-radius:22px}.daily-words-main{max-width:690px}.daily-words h2{font-family:'Playfair Display',Georgia,serif;font-size:calc(var(--reading-scale, 1) * (clamp(1.45rem,3vw,2rem)));margin:6px 0 14px}.daily-words blockquote{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:calc(var(--reading-scale, 1) * (1.25rem));line-height:1.5;color:#354438}.verse-reference{font-size:calc(var(--reading-scale, 1) * (.78rem));color:#71806e;margin:8px 0}.daily-mood-word{font-size:calc(var(--reading-scale, 1) * (.9rem));color:#586459;max-width:610px}.daily-words-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex-shrink:0}.wellbeing-note{display:flex;gap:16px;align-items:flex-start;padding:20px 24px;margin:24px 0;background:#f1f3ec}.wellbeing-note>span{font-size:calc(var(--reading-scale, 1) * (1.6rem));color:#71866d}.wellbeing-note p{margin:5px 0 0;color:#6d766c;font-size:calc(var(--reading-scale, 1) * (.88rem))}.wellbeing-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.wellbeing-entry,.wellbeing-summary{padding:26px}.wellbeing-entry h3,.wellbeing-summary h3{margin:5px 0 20px}.wellbeing-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.wellbeing-fields label,.wellbeing-entry form>label{display:flex;flex-direction:column;gap:8px;font-size:calc(var(--reading-scale, 1) * (.86rem));color:#4e594f}.wellbeing-fields label span{display:flex;align-items:center;gap:8px}.wellbeing-fields input,.wellbeing-fields select,.wellbeing-entry textarea,.comfort-settings select,.setting-row select{width:100%;border:1px solid #e1e3dc;border-radius:10px;background:#fff;padding:11px;color:#29332c;font:inherit}.wellbeing-fields input{max-width:100px}.wellbeing-entry textarea{margin:8px 0 14px;resize:vertical}.wellbeing-entry form>.btn{margin-top:4px}.wellbeing-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wellbeing-metrics>div{padding:14px 10px;background:#f5f6f1;border-radius:12px;display:flex;flex-direction:column;gap:4px}.wellbeing-metrics strong{font-size:calc(var(--reading-scale, 1) * (1.35rem));color:#405442}.wellbeing-metrics strong small{font-size:calc(var(--reading-scale, 1) * (.7rem))}.wellbeing-metrics span,.wellbeing-summary .tiny{font-size:calc(var(--reading-scale, 1) * (.72rem));color:#788078}.wellbeing-history{margin-top:18px}.wellbeing-history article{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #eceee8;font-size:calc(var(--reading-scale, 1) * (.78rem))}.wellbeing-history article span{color:#737d73;text-align:right}.wellbeing-practices{margin:36px 0}.wellbeing-practice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.wellbeing-practice-grid article{padding:20px;background:#fff;border:1px solid #eceee8;border-radius:16px}.wellbeing-practice-grid article>span{display:block;color:#7b906f;font-size:calc(var(--reading-scale, 1) * (1.5rem));margin-bottom:12px}.wellbeing-practice-grid p{font-size:calc(var(--reading-scale, 1) * (.82rem));line-height:1.6;color:#788078;margin-bottom:0}.comfort-settings{display:grid;grid-template-columns:150px minmax(160px,280px);gap:12px 16px;align-items:center;margin:14px 0 24px}.comfort-settings label{font-size:calc(var(--reading-scale, 1) * (.86rem));color:#626b61}.comfort-settings .comfort-toggle{grid-column:1/-1;display:flex;align-items:center;gap:10px}.comfort-settings .tiny{grid-column:1/-1}.saved-word{padding:12px 0;border-bottom:1px solid #eceee8}.saved-word p{margin:0 0 6px;font-family:'Playfair Display',Georgia,serif}.saved-word small{color:#7a8478}.saved-word button{display:block;margin-top:6px;border:0;background:none;color:#78876f;font:inherit;font-size:calc(var(--reading-scale, 1) * (.75rem));cursor:pointer}
+:root[data-line-spacing="relaxed"]{line-height:1.75}:root[data-line-spacing="wide"]{line-height:2}:root[data-reading-font="system"]{font-family:Arial,Helvetica,sans-serif}:root[data-reading-font="serif"]{font-family:Georgia,'Times New Roman',serif}:root[data-reading-font="dyslexic"]{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}:root[data-contrast="high"]{--text:#111;--muted:#343b35} :root[data-reduce-motion="true"] *,:root[data-reduce-motion="true"] *::before,:root[data-reduce-motion="true"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+:root[data-theme="dark"] body{background:#171c18;color:#edf0e9}:root[data-theme="dark"] .main{background:#171c18}:root[data-theme="dark"] .panel,:root[data-theme="dark"] .stat-card,:root[data-theme="dark"] .game-card,:root[data-theme="dark"] .wellbeing-practice-grid article{background:#222923;border-color:#394239;color:#edf0e9}:root[data-theme="dark"] .page-intro .muted,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .wellbeing-note p{color:#b5beb2}:root[data-theme="dark"] .daily-words,:root[data-theme="dark"] .wellbeing-note{background:#252e27;border-color:#3a463b}:root[data-theme="dark"] .daily-words blockquote,:root[data-theme="dark"] .daily-words h2,:root[data-theme="dark"] .daily-mood-word{color:#edf0e9}:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background:#1b221d!important;color:#edf0e9!important;border-color:#465147!important}:root[data-theme="dark"] .wellbeing-metrics>div{background:#303a31}:root[data-theme="dark"] .wellbeing-metrics strong{color:#d5e1ce}:root[data-theme="dark"] .wellbeing-history article{border-color:#394239}
+@media(max-width:850px){.daily-words{display:block;padding:23px}.daily-words-actions{margin-top:18px}.wellbeing-grid{grid-template-columns:1fr}.wellbeing-practice-grid{grid-template-columns:1fr 1fr}.comfort-settings{grid-template-columns:1fr}.comfort-settings .tiny{grid-column:auto}}
+@media(max-width:480px){.wellbeing-fields{grid-template-columns:1fr}.wellbeing-practice-grid{grid-template-columns:1fr 1fr}.wellbeing-metrics{grid-template-columns:1fr 1fr 1fr}.wellbeing-history article{display:block}.wellbeing-history article span{display:block;text-align:left;margin-top:4px}}
+/* Shared appearance support for the standalone Mood Deck experiences. */
+:root[data-theme="dark"] body{background:#171c18!important;color:#edf0e9!important}:root[data-theme="dark"] .sidebar,:root[data-theme="dark"] .mobile-nav{background:#202821!important;border-color:#394239!important}:root[data-theme="dark"] .brand,:root[data-theme="dark"] .nav-item{color:#dfe7dc}:root[data-theme="dark"] .nav-item.active{background:#344438;color:#fff}:root[data-theme="dark"] .app-footer{color:#9da99b}:root[data-theme="dark"] .panel,:root[data-theme="dark"] .card,:root[data-theme="dark"] .music-card,:root[data-theme="dark"] .reader-panel{background:#222923!important;border-color:#394239!important;color:#edf0e9}:root[data-theme="dark"] a{color:#b7c8ae}:root[data-theme="dark"] p,:root[data-theme="dark"] small{color:inherit}:root[data-contrast="high"]{--muted:#454b44!important;color:#111!important}:root[data-contrast="high"] .muted,:root[data-contrast="high"] .tiny{color:#343b35!important}
+
+
+/* Daily encouragement: exploration, saving and accessible reading. */
+.mood-encouragement{grid-column:1/-1;display:grid;grid-template-columns:minmax(190px,.8fr) minmax(180px,.65fr) minmax(260px,1.5fr);gap:18px;align-items:start;border-top:1px solid rgba(112,132,104,.22);padding-top:22px;margin-top:10px}
+.mood-encouragement h3{font-family:'Playfair Display',Georgia,serif;margin:4px 0 6px;font-size:calc(var(--reading-scale,1)*1.15rem)}
+.mood-encouragement .muted{font-size:calc(var(--reading-scale,1)*.8rem);margin:0}
+.mood-encouragement label,.saved-words-toolbar label{display:flex;flex-direction:column;gap:7px;font-size:calc(var(--reading-scale,1)*.78rem);color:var(--muted,#697468)}
+.mood-encouragement select,.saved-words-toolbar select{width:100%;padding:11px 12px;border:1px solid #dfe4d9;border-radius:10px;background:#fff;color:#29332c;font:inherit}
+.mood-word-result{padding:15px 17px;background:rgba(255,255,255,.56);border:1px solid rgba(112,132,104,.18);border-radius:14px}
+.mood-word-result p{margin:0 0 9px;line-height:1.65;font-size:calc(var(--reading-scale,1)*.88rem)}
+.mood-word-result blockquote{font-size:calc(var(--reading-scale,1)*.96rem);line-height:1.55;margin:10px 0 6px}
+.mood-word-result>small{color:#71806e}
+.mood-word-actions{margin-top:12px}
+.saved-words-toolbar{display:flex;justify-content:flex-end;margin:10px 0 14px}
+.saved-words-toolbar label{width:min(220px,100%)}
+.saved-word-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}
+.saved-word-actions button{display:inline-flex;margin:0;padding:5px 0}
+.saved-word-actions button+button{border-left:1px solid #dfe4d9;padding-left:14px}
+:root[data-theme="dark"] .mood-word-result{background:#303a31;border-color:#465147}
+:root[data-theme="dark"] .mood-word-result>small,:root[data-theme="dark"] .mood-encouragement label{color:#c1cbbd}
+:root[data-theme="dark"] .mood-encouragement select,:root[data-theme="dark"] .saved-words-toolbar select{background:#1b221d;color:#edf0e9;border-color:#465147}
+:root[data-theme="dark"] .saved-word-actions button+button{border-color:#465147}
+@media(max-width:850px){.mood-encouragement{grid-template-columns:1fr 1fr}.mood-word-result{grid-column:1/-1}}
+@media(max-width:520px){.mood-encouragement{grid-template-columns:1fr;gap:14px}.mood-word-result{grid-column:auto}.daily-words-actions{align-items:stretch}.saved-words-toolbar{justify-content:stretch}.saved-words-toolbar label{width:100%}}
+
+.saved-word-full{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f1f3ec);color:var(--text-main,#252c27)}
+.saved-word-full summary{cursor:pointer;color:var(--accent-main,#60765f);font-size:calc(var(--reading-scale,1)*.78rem);font-weight:600}
+.saved-word-full p{margin:9px 0 4px;line-height:1.65}
+.saved-word-full[open]{border:1px solid var(--border-main,#e8e6dd)}
+:root[data-theme="dark"] .saved-word-full{background:#2b352e;color:#edf1e9}
+
+.saved-word-scripture{margin-top:10px;padding-top:10px;border-top:1px solid var(--border-main,#e8e6dd);font-family:"Playfair Display",Georgia,serif;line-height:1.6}
+
+.wellbeing-habits{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:8px 0 18px;padding:14px;border:1px solid var(--border-main,#e8e6dd);border-radius:12px}
+.wellbeing-habits legend{padding:0 6px;font-size:calc(var(--reading-scale,1)*.82rem);font-weight:600;color:var(--text-main,#252c27)}
+.wellbeing-habits label{display:flex;align-items:center;gap:8px;font-size:calc(var(--reading-scale,1)*.8rem);color:var(--text-main,#252c27)}
+.wellbeing-habits input{accent-color:var(--accent-main,#60765f)}
+.habit-summary{display:flex;flex-direction:column;gap:5px;padding:12px 14px;margin-top:14px;border-radius:12px;background:var(--surface-soft,#f1f3ec)}
+.habit-summary strong{font-size:calc(var(--reading-scale,1)*.86rem);color:var(--text-main,#252c27)}
+.habit-summary span{font-size:calc(var(--reading-scale,1)*.75rem);color:var(--text-muted,#81867d);line-height:1.5}
+:root[data-theme="dark"] .wellbeing-habits{border-color:var(--border-main)}
+:root[data-theme="dark"] .wellbeing-habits legend,:root[data-theme="dark"] .wellbeing-habits label{color:var(--text-main)}
+:root[data-theme="dark"] .habit-summary{background:var(--surface-soft)}
+@media(max-width:520px){.wellbeing-habits{grid-template-columns:1fr}}
+
+.wellbeing-patterns{padding:22px 24px;margin:20px 0}
+.wellbeing-patterns h3{margin:5px 0 12px}
+.wellbeing-pattern-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.wellbeing-pattern-group{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:var(--surface-soft,#f1f3ec)}
+.wellbeing-pattern-group strong{font-size:calc(var(--reading-scale,1)*.82rem)}
+.wellbeing-pattern-group span{font-size:calc(var(--reading-scale,1)*.82rem);line-height:1.5}
+.wellbeing-pattern-group small{font-size:calc(var(--reading-scale,1)*.7rem);color:var(--text-muted,#81867d)}
+:root[data-theme="dark"] .wellbeing-pattern-group{background:var(--surface-soft)}
+@media(max-width:520px){.wellbeing-pattern-grid{grid-template-columns:1fr}}

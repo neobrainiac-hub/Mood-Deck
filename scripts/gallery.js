@@ -41,8 +41,14 @@
   }
   async function renderGallery(){try{await load();render();}catch(error){const grid=$("#galleryGrid");if(grid)grid.innerHTML=`<div class="gallery-empty panel"><h3>Gallery unavailable</h3><p>${escapeHTML(error.message)} Try a recent version of Chrome, Firefox, Safari or Edge.</p></div>`;}}
   function openPreview(id){const item=records.find(entry=>entry.id===id);if(!item)return;const url=URL.createObjectURL(item.blob);const media=item.kind==="video"?`<video src="${url}" controls autoplay playsinline></video>`:`<img src="${url}" alt="${escapeHTML(item.caption||"Saved memory")}">`;
-    const overlay=document.createElement("div");overlay.className="gallery-lightbox";overlay.innerHTML=`<div class="gallery-lightbox-card"><button class="gallery-lightbox-close" aria-label="Close preview">×</button><div class="gallery-lightbox-media">${media}</div><div class="gallery-lightbox-caption"><strong>${escapeHTML(item.caption||"A moment to remember")}</strong><small>${formatDate(item.createdAt)}</small></div></div>`;
-    document.body.append(overlay);const close=()=>{overlay.remove();URL.revokeObjectURL(url)};overlay.querySelector(".gallery-lightbox-close").onclick=close;overlay.addEventListener("click",e=>{if(e.target===overlay)close()});document.addEventListener("keydown",function esc(e){if(e.key==="Escape"){close();document.removeEventListener("keydown",esc)}});
+    const returnFocus=document.activeElement;
+    const overlay=document.createElement("div");overlay.className="gallery-lightbox";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Saved memory");overlay.innerHTML=`<div class="gallery-lightbox-card"><button class="gallery-lightbox-close" aria-label="Close preview">×</button><div class="gallery-lightbox-media">${media}</div><div class="gallery-lightbox-caption"><strong>${escapeHTML(item.caption||"A moment to remember")}</strong><small>${formatDate(item.createdAt)}</small></div></div>`;
+    document.body.append(overlay);
+    const onKey=e=>{if(e.key==="Escape")close()};
+    const close=()=>{overlay.remove();URL.revokeObjectURL(url);document.removeEventListener("keydown",onKey);if(returnFocus&&returnFocus.isConnected)returnFocus.focus()};
+    overlay.querySelector(".gallery-lightbox-close").onclick=close;
+    overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
+    document.addEventListener("keydown",onKey);overlay.querySelector(".gallery-lightbox-close").focus();
   }
   async function deleteMemory(id){if(!window.confirm("Delete this memory from your gallery? This cannot be undone."))return;try{await transaction("readwrite",store=>store.delete(id));await renderGallery();toast("Memory deleted.");}catch(error){toast(error.message||"Could not delete this memory.");}}
   function setup(){const input=$("#galleryFiles"),save=$("#saveGalleryFiles"),caption=$("#galleryCaption");if(!input||!save)return;

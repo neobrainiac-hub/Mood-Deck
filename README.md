@@ -1,81 +1,101 @@
-# Mood Deck — modular multi-page foundation (KJV build)
+# Mood Deck
 
-Mood Deck uses HTML, CSS and vanilla JavaScript. It has no React dependency or build step.
+**Feel. Understand. Become.**
 
-## Open the project
-1. Extract the ZIP.
-2. Open the folder in VS Code.
-3. Start a local server (for example, VS Code Live Server) and open `index.html`.
-4. The Bible reader and 365-day plan use local JSON files and an online KJV chapter service. A local server is recommended because browsers restrict `fetch()` from `file://` pages.
+Mood Deck is a personal space for emotional check-ins, reflection, Scripture, gentle wellbeing practices and moments of calm. This repository is an early **frontend preview** built with HTML, CSS and vanilla JavaScript.
 
-## Preserved prototype
-The original working Mood Deck prototype remains in `index.html`, `styles/main.css` and `scripts/prototype.js`. Its profile, mood check-ins, journal, insights, Elo reflection library, Mood Play, export and existing storage keys have not been intentionally renamed:
-- `moodDeckV2Profile`
-- `moodDeckV2Entries`
-- `moodDeckV2Journal`
-- `moodDeckV2Garden`
+> Mood Deck is being shared for exploration and community feedback. It is not yet a fully connected service: profiles and personal records stay in the current browser, Elo is an offline reflection prototype, and Community is not a live multi-user network.
 
-The original script remains intact to reduce regression risk while the application is restructured incrementally.
+## Explore the preview
 
-## What changed in this build
-- Mobile navigation now exposes Home, Check-in, Journal, Insights, Elo, Mood Play, The Word, The Sound, Ripple Room, Community and Profile. The bottom navigation scrolls horizontally on small screens.
-- Mood Deck now uses a reusable SVG brand mark (`assets/mood-deck-mark.svg`).
-- Elo's chat header uses the illustrated avatar already present in the original prototype (`assets/elo-avatar.svg`).
-- The Word has a working KJV reader interface with all 66 book names, all 1,189 chapter selectors, reference jumping, text-size controls, browser read-aloud, bookmarks and local chapter caching.
-- KJV verse text is fetched one chapter at a time from KJV JSON endpoint (`https://api.getbible.net/v3/kjv/{bookId}/{chapter}.json`). Previously opened chapters are cached in localStorage. The entire 31,102-verse corpus is not embedded in this ZIP; chapters not yet cached need an internet connection.
-- The 365-day plan assigns all 1,189 canonical chapters across 365 days in sequence, without omitting chapters. Completion is stored locally.
-- The Sound includes a generated ambient tone using Web Audio and browser text-to-speech for Psalm 23:1. These are functional browser-generated experiences, not licensed recordings or studio voices.
-- Ripple Room now has a Canvas water environment, animated rings, pointer/touch ripples, four reflection modes, optional generated ambient sound and private local reflections.
-- The new pages share responsive horizontal navigation.
+- **Home & Check-in** — explore 26 moods, record intensity, triggers and notes.
+- **Journal & Insights** — keep private reflections, revisit earlier moments and notice descriptive patterns.
+- **Wellbeing** — record sleep, hydration, movement, stress, energy and optional daily habits. This is not a medical assessment.
+- **Daily Encouragement** — explore a date-stable KJV verse, mood-based encouragement and original Mood Deck thoughts.
+- **Words I Needed** — save, filter, revisit, share or remove verses and reflections.
+- **Elo** — try guided, offline reflection prompts. It is not a live AI assistant or a substitute for professional support.
+- **Mood Play** — try mindful mini-experiences and gentle resets.
+- **The Word** — browse all 66 KJV books, navigate chapters, bookmark passages and use browser read-aloud.
+- **365-day Bible plan** — follow a sequential plan that allocates all 1,189 chapters across 365 days.
+- **The Sound** — listen to three included ambient soundscapes, use device speech for Psalm 23:1 or optionally load an official Spotify embed.
+- **Ripple Room** — explore a WebGL-rendered sanctuary and interactive water surface, choose one of four reflection modes, and save private reflections.
+- **The Gallery** — save photos and videos in browser-local IndexedDB.
+- **Community** — write private local notes. Member discovery, publishing, friend requests and messaging are not connected.
 
-## KJV source and rights
-The KJV endpoint is retained from the previously tested project build. This package does not independently certify the endpoint's availability, licensing terms or service limits; verify the provider's current terms and the applicable Bible edition rights before public or commercial distribution.
+## Run locally
 
-## Important boundaries
-- Bible chapters are loaded from the online service and cached individually. This build does not include a full offline copy of all 66 books.
-- The 365-day schedule is a sequential reading allocation, not a devotional or thematic plan.
-- The Sound does not yet contain commercial gospel tracks or recorded human narration. Those require artist/label permission or licensed sources.
-- Ripple Room is a lightweight Canvas prototype, not the final advanced WebGL/3D water simulation.
-- Community now has a local-only prototype for usernames, a demo friend directory, friend add/remove, posts, likes and comments. It is not a live multi-user service. Real public posting requires a secure backend, authentication, moderation, reporting, privacy and safeguarding features.
-- Elo is still an offline reflection prototype, not a live LLM assistant.
+No package manager, framework or build step is required.
 
-## Local accounts and privacy
-The current profile remains local-only. It is not secure authentication and does not provide email verification, cloud backup or cross-device sync. Mood entries and journal content remain in browser localStorage unless the user exports or clears them.
+1. Download or clone this repository.
+2. Open the project folder in VS Code or another editor.
+3. Start a local server, such as VS Code Live Server or:
 
-## Verification performed for this handoff
+   ```bash
+   python -m http.server 8000
+   ```
 
-- JavaScript syntax checked with Node.js for all project scripts.
-- All six HTML pages parsed successfully.
-- The generated reading plan contains 365 days and 1,189 unique chapter references; every chapter from Genesis 1 through Revelation 22 appears exactly once.
-- The uploaded prototype's original `scripts/prototype.js` was retained without edits.
+4. Visit `http://localhost:8000` in your browser.
 
-## Day 11 — Revisit This Moment
+Use a local server rather than opening `index.html` with `file://`, because the Bible reader and reading plan use `fetch()`.
 
-The Journal page now includes a gentle **Revisit This Moment** experience. It selects a past mood check-in (preferring entries from earlier dates), shows the original mood, note, and triggers when available, and lets you save a new reflection linked to that moment. Saved revisit reflections are stored locally under `moodDeckV2Revisits` and displayed in the Journal page. No mood is framed as something the user should have "gotten over".
+## Data and privacy
 
+- Mood entries, journal notes, wellbeing records, profile details, preferences, saved words, bookmarks, reading progress, private Community notes, Ripple Room reflections and Sound preferences are stored in browser local storage.
+- Gallery photos and videos are stored in IndexedDB in the current browser profile.
+- This preview has no account system, cloud backup, server-side storage or cross-device sync. Browser data is not encrypted by Mood Deck; avoid using it on a shared device for sensitive information.
+- The Word requests uncached KJV chapters from `api.getbible.net` and caches successfully opened chapters locally.
+- Google Fonts is used for typography. Spotify is contacted when users follow Spotify links or load an embed; a previously saved embed may be restored automatically on a later visit.
+- No analytics or advertising scripts are included in this project build.
+- Personal Space includes an export of supported reflection records and a **Start Fresh** action. Start Fresh clears the personal records listed in the app's confirmation but keeps the local profile, appearance preferences, cached Bible chapters and Gallery media. Use your browser's site-data controls to clear all Mood Deck data.
 
-### Day 11 testing
-- Save at least two mood check-ins on different dates (or test with existing entries).
-- Open Journal and confirm Revisit This Moment shows an older check-in.
-- Try another moment and confirm the displayed check-in changes when candidates are available.
-- Write and save a revisit reflection; confirm it appears under saved revisit reflections after refresh.
-- Test with an entry that has no note and with one that has triggers.
-- Confirm older data is still present and unchanged.
+Read [Privacy & data](privacy.html) for the user-facing explanation. See [GITHUB-SETUP.md](GITHUB-SETUP.md) for the publishing steps.
 
+## Current limitations
 
-## Day 14 — Welcome & personalization polish
-- Refined profile setup copy to make the local, private nature of the space clearer.
-- Added a small name-change hint and focus-visible states to profile setup controls.
-- Clarified that optional email is not used to create an account in this prototype.
-- Merged the updated The Word reader from the tested API-fix package while preserving the Day 11 Revisit This Moment feature.
+| Experience | Current preview boundary |
+|---|---|
+| Elo | Offline scripted reflection prototype; secure AI integration is not connected. |
+| Community | Private local notes only; no real accounts, public feed, member discovery or messaging. |
+| Profile | Local profile, not secure authentication. |
+| Ripple Room | Shader-rendered, 3D-inspired scene with a 2D fallback; not a navigable 3D world. |
+| The Word | KJV chapter data is loaded online the first time a chapter is opened; cached chapters remain on that device. The full Bible corpus is not bundled offline. |
+| The Sound | Three included ambient soundscapes and browser-generated speech; no licensed built-in gospel catalogue or studio narration. |
+| Cloud features | Supabase/backend is not connected; no sync or server recovery. |
 
+See [the frontend audit](FRONTEND-AUDIT-2026-12-03.md) for the detailed feature status and verification notes.
 
-## Day 16 update — Understanding Your Patterns
-Insights now includes a gentle reflection based on the user's recent check-ins and a summary of recurring influences. The wording is descriptive rather than diagnostic. Existing local storage keys remain unchanged. See `DAY-16-README.txt` for the test checklist.
+## Help review Mood Deck
 
+We want honest feedback before the next development phase. Try the preview on your phone and desktop, then tell us:
 
-## Day 18 — Community preview and Bible reliability
-- Added a local-only Community prototype with profile handles, sample discoverable accounts, friend add/remove, posts, likes, comments and post deletion.
-- Added explicit UI and documentation that community data stays in this browser and is not shared across devices.
-- Kept the tested KJV API endpoint and added a 15-second timeout plus clearer timeout/network error messages. Successfully loaded chapters continue to cache locally.
-- See `DAY-18-README.txt` for limitations and a complete test checklist.
+- What worked well?
+- What felt confusing or unfinished?
+- Which feature felt most meaningful?
+- What should be improved first?
+
+Open the repository’s **Issues** tab and choose the **Community review**, **Bug report** or **Feature idea** form. See [FEEDBACK.md](FEEDBACK.md) for a suggested testing path.
+
+Please do not post private reflections, mood histories, health information, personal photos or other identifying information in public issues.
+
+## Project structure
+
+```text
+mood-deck/
+├── index.html
+├── privacy.html
+├── pages/                 # Bible, reading plan, Sound, Ripple Room, Community
+├── scripts/               # Vanilla JavaScript experiences
+├── styles/                # Shared and feature-specific styles
+├── assets/                # Brand mark, avatar and audio assets
+├── data/                  # Static reading-plan data
+├── backend/               # Supabase schema groundwork only; not connected
+└── .github/               # Community issue forms and PR template
+```
+
+## Development checks
+
+The project has no automated test runner yet. Before a review build, check JavaScript syntax, HTML structure, CSS parsing, local asset paths, the 365-day reading plan and ZIP integrity. A manual browser and device regression pass is still required before calling the preview fully tested.
+
+## Credit and licensing
+
+Created by **Neobrainiac**. The repository currently has no open-source license; see [LICENSING.md](LICENSING.md) before reusing or redistributing code or assets. The KJV data endpoint, Google Fonts and Spotify embeds are external services and remain subject to their own terms.

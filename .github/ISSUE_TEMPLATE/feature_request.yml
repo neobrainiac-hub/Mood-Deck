@@ -1,0 +1,25 @@
+name: Feature idea
+description: Suggest an improvement or a new experience.
+title: "[Idea]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Tell us what would make Mood Deck more useful. Please focus on the problem or experience rather than sharing private personal information."
+  - type: textarea
+    id: need
+    attributes:
+      label: What need or problem would this address?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+    validations:
+      required: false
